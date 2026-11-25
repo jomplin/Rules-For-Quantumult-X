@@ -1,7 +1,22 @@
-const version = 'V2.0.125';
+/***********************************************
+ > 应用名称：墨鱼自用微博&微博国际版净化脚本
+ > 脚本作者：@ddgksf2013
+ > 微信账号：墨鱼手记
+ > 更新时间：2025-09-15
+ > 通知频道：https://t.me/ddgksf2021
+ > 贡献投稿：https://t.me/ddgksf2013_bot
+ > 问题反馈：ddgksf2013@163.com
+ > 特别提醒：如需转载请注明出处，谢谢合作！
+ > 脚本声明：本脚本是在[https://github.com/zmqcherish]原创基础上优化自用
+ > 脚本声明：若有侵犯原作者权利，请邮箱联系删除
+ ***********************************************/
+
+
+const version = 'V2.0.142';
+
 
 const mainConfig = {
-        isDebug: !1,
+        isDebug: !0,
         author: "ddgksf2013",
         removeHomeVip: !0,
         removeHomeCreatorTask: !0,
@@ -57,7 +72,7 @@ const mainConfig = {
         "/video/remind_info": "removeVideoRemind",
         "/checkin/show": "removeCheckin",
         "/live/media_homelist": "removeMediaHomelist",
-        "/comments/build_comments": "removeComments",
+        "/container_detail": "removeComments",
         "/container/get_item": "containerHandler",
         "/profile/container_timeline": "userHandler",
         "/video/tiny_stream_video_list": "nextVideoHandler",
@@ -68,7 +83,7 @@ const mainConfig = {
         "/search/finder": "removeSearchMain",
         "/search/container_timeline": "removeSearch",
         "/search/container_discover": "removeSearch",
-        "/2/messageflow": "removeMsgAd",
+        "/2/flowpage": "removeMsgAd",
         "/2/page?": "removePage",
         "/statuses/unread_topic_timeline": "topicHandler",
         "/square&pageDataType/": "squareHandler",
@@ -76,19 +91,19 @@ const mainConfig = {
         "/statuses/container_timeline": "removeMainTab",
         "wbapplua/wbpullad.lua": "removeLuaScreenAds",
         "interface/sdk/sdkad.php": "removePhpScreenAds",
-        "ct=feed&a=trends": "removeTopics",
+        "a=trends": "removeTopics",
         user_center: "modifiedUserCenter",
         "a=get_coopen_ads": "removeIntlOpenAds",
         "php?a=search_topic": "removeSearchTopic",
-        "v1/ad/realtime": "removeRealtimeAd",
-        "v1/ad/preload": "removeAdPreload",
+        "ad/realtime": "removeRealtimeAd",
+        "ad/preload": "removeAdPreload",
         "php?a=open_app": "removeAdBanner"
     };
 
 function getModifyMethod(e) {
-    for (let t of modifyCardsUrls) if (e.indexOf(t) > -1) return "removeCards";
-    for (let o of modifyStatusesUrls) if (e.indexOf(o) > -1) return "removeTimeLine";
-    for (let [i, a] of Object.entries(otherUrls)) if (e.indexOf(i) > -1) return a;
+    for (const o of modifyCardsUrls) if (-1 < e.indexOf(o)) return "removeCards";
+    for (const i of modifyStatusesUrls) if (-1 < e.indexOf(i)) return "removeTimeLine";
+    for (var [t, a] of Object.entries(otherUrls)) if (-1 < e.indexOf(t)) return a;
     return null
 }
 
@@ -101,21 +116,23 @@ function removeAdBanner(e) {
 }
 
 function removeAdPreload(e) {
-    if (!e.ads) return e;
-    for (let t of (e.last_ad_show_interval = 86400, e.ads)) t.start_time = 2681574400, t.end_time = 2681660799, t.display_duration = 0, t.daily_display_cnt = 0, t.total_display_cnt = 0;
+    if (e.ads) {
+        e.last_ad_show_interval = 86400;
+        for (var t of e.ads) t.start_time = 2681574400, t.end_time = 2681660799, t.display_duration = 0, t.daily_display_cnt = 0, t.total_display_cnt = 0
+    }
     return e
 }
 
 function removeIntlOpenAds(e) {
-    return e.data && 0 !== e.data.length && (e.data.ad_list = [], e.data.gdt_video_ad_ios = [], e.data.display_ad = 0, e.data.ad_ios_id = null, e.data.app_ad_ios_id = null, e.data.reserve_ad_ios_id = "", e.data.reserve_app_ad_ios_id = "", e.data.ad_duration = 604800, e.data.ad_cd_interval = 604800, e.data.pic_ad = []), e
+    return e.data && (e.data = {display_ad: 1}), e
 }
 
 function removeSearchTopic(e) {
-    return e.data && 0 !== e.data.length && (e.data = Object.values(e.data).filter(e => "searchtop" != e.type)), e
+    return e.data && 0 !== e.data.search_topic?.cards.length && (e.data.search_topic.cards = Object.values(e.data.search_topic.cards).filter(e => !("searchtop" == e.type)), e.data.trending_topic) && delete e.data.trending_topic, e
 }
 
 function modifiedUserCenter(e) {
-    return e.data && 0 !== e.data.length && e.data.cards && (e.data.cards = Object.values(e.data.cards).filter(e => "personal_vip" != e.items[0].type)), e
+    return e.data && 0 !== e.data.length && e.data.cards && (e.data.cards = Object.values(e.data.cards).filter(e => !("personal_vip" == e.items[0].type))), e
 }
 
 function removeTopics(e) {
@@ -123,7 +140,7 @@ function removeTopics(e) {
 }
 
 function isAd(e) {
-    return !!e && ("广告" == e.mblogtypename || "热推" == e.mblogtypename || e.promotion?.type == "ad" || e.page_info?.actionlog?.source == "ad" || e.content_auth_info?.content_auth_title == "广告")
+    return !!e && ("广告" == e.mblogtypename || "热推" == e.mblogtypename || "ad" == e.promotion?.type || "ad" == e.page_info?.actionlog?.source || "广告" == e.content_auth_info?.content_auth_title)
 }
 
 function squareHandler(e) {
@@ -131,132 +148,147 @@ function squareHandler(e) {
 }
 
 function removeMainTab(e) {
-    if (e.loadedInfo && e.loadedInfo.headers && delete e.loadedInfo.headers, !e.items) return e;
-    let t = [];
-    for (let o of e.items) isAd(o.data) || (o.data?.page_info?.video_limit && delete o.data.page_info.video_limit, o.data?.common_struct && delete o.data.common_struct, o.category ? "group" != o.category ? t.push(o) : -1 != JSON.stringify(o.items).indexOf("profile_top") && t.push(o) : t.push(o));
-    return e.items = t, log("removeMainTab success"), e
+    if (e.loadedInfo && e.loadedInfo.headers && delete e.loadedInfo.headers, e.items) {
+        var t, a = [];
+        for (t of e.items) isAd(t.data) || (t.data?.page_info?.video_limit && delete t.data.page_info.video_limit, t.data?.common_struct && delete t.data.common_struct, t.category && "group" == t.category && -1 == JSON.stringify(t.items).indexOf("profile_top")) || a.push(t);
+        e.items = a, log("removeMainTab success")
+    }
+    return e
 }
 
 function removeMain(e) {
-    if (e.loadedInfo && e.loadedInfo.headers && delete e.loadedInfo.headers, !e.items) return e;
-    let t = [];
-    for (let o of e.items) if ("feed" == o.category) isAd(o.data) || t.push(o); else if ("group" == o.category) {
-        if (o.items.length > 0 && o.items[0].data?.itemid?.includes("search_input")) o.items = o.items.filter(e => e?.data?.itemid?.includes("mine_topics") || e?.data?.itemid?.includes("search_input") || e?.data?.card_type == 202), o.items[0].data.hotwords = [{
+    if (e.loadedInfo && e.loadedInfo.headers && delete e.loadedInfo.headers, e.items) {
+        var t, a = [];
+        for (t of e.items) "feed" == t.category ? isAd(t.data) || a.push(t) : "group" == t.category ? 0 < t.items.length && t.items[0].data?.itemid?.includes("search_input") ? (t.items = t.items.filter(e => e?.data?.itemid?.includes("mine_topics") || e?.data?.itemid?.includes("search_input") || 202 == e?.data?.card_type), t.items[0].data.hotwords = [{
             word: "搜索超话",
             tip: ""
-        }], t.push(o); else {
-            if (o.items.length > 0 && o.items[0].data?.itemid?.includes("top_title")) continue;
-            o.items.length > 0 && (o.items = Object.values(o.items).filter(e => "feed" == e.category || "card" == e.category)), t.push(o)
-        }
-    } else {
-        if (o.data?.card_type && [202, 200].indexOf(o.data.card_type) > -1) continue;
-        t.push(o)
+        }], a.push(t)) : 0 < t.items.length && t.items[0].data?.itemid?.includes("top_title") || (0 < t.items.length && (t.items = Object.values(t.items).filter(e => "feed" === e.category || "card" === e.category)), a.push(t)) : t.data?.card_type && -1 < [202, 200].indexOf(t.data.card_type) || a.push(t);
+        e.items = a, log("removeMain success")
     }
-    return e.items = t, log("removeMain success"), e
+    return e
 }
 
 function topicHandler(e) {
-    let t = e.cards;
-    if (!t || !mainConfig.removeUnfollowTopic && !mainConfig.removeUnusedPart) return e;
-    let o = [];
-    for (let i of t) {
-        let a = !0;
-        if (i.mblog) {
-            let r = i.mblog.buttons;
-            mainConfig.removeUnfollowTopic && r && "follow" == r[0].type && (a = !1)
-        } else {
-            if (!mainConfig.removeUnusedPart) continue;
-            if ("bottom_mix_activity" == i.itemid) a = !1; else if (i?.top?.title == "正在活跃") a = !1; else if (200 == i.card_type && i.group) a = !1; else {
-                let n = i.card_group;
-                if (!n) continue;
-                if (["guess_like_title", "cats_top_title", "chaohua_home_readpost_samecity_title"].indexOf(n[0].itemid) > -1) a = !1; else if (n.length > 1) {
-                    let d = [];
-                    for (let s of n) -1 == ["chaohua_discovery_banner_1", "bottom_mix_activity"].indexOf(s.itemid) && d.push(s);
-                    i.card_group = d
+    var t = e.cards;
+    if (t && (mainConfig.removeUnfollowTopic || mainConfig.removeUnusedPart)) {
+        var a, o = [];
+        for (a of t) {
+            let e = !0;
+            if (a.mblog) {
+                var i = a.mblog.buttons;
+                mainConfig.removeUnfollowTopic && i && "follow" == i[0].type && (e = !1)
+            } else {
+                if (!mainConfig.removeUnusedPart) continue;
+                if ("bottom_mix_activity" == a.itemid) e = !1; else if ("正在活跃" == a?.top?.title) e = !1; else if (200 == a.card_type && a.group) e = !1; else {
+                    i = a.card_group;
+                    if (!i) continue;
+                    var r = i[0];
+                    if (-1 < ["guess_like_title", "cats_top_title", "chaohua_home_readpost_samecity_title"].indexOf(r.itemid)) e = !1; else if (1 < i.length) {
+                        var n, d = [];
+                        for (n of i) -1 == ["chaohua_discovery_banner_1", "bottom_mix_activity"].indexOf(n.itemid) && d.push(n);
+                        a.card_group = d
+                    }
                 }
             }
+            e && o.push(a)
         }
-        a && o.push(i)
+        e.cards = o, log("topicHandler success")
     }
-    return e.cards = o, log("topicHandler success"), e
+    return e
 }
 
 function removeSearchMain(e) {
-    let t = e.channelInfo.channels;
-    if (!t) return e;
-    let o = [];
-    for (let i of t) i.payload && (removeSearch(i.payload), o.push(i));
-    return e.channelInfo.channels = o, log("remove_search main success"), e
+    var t = e.channelInfo.channels;
+    if (t) {
+        var a, o = [];
+        for (a of t) a.payload && (a.payload?.items && (a.payload.items = []), a.payload?.loadedInfo?.searchBarContent && (a.payload.loadedInfo.searchBarContent = [{}]), a.payload?.loadedInfo?.headerBack && (a.payload.loadedInfo.headerBack.channelStyleMap = {}), delete a.titleInfoAbsorb, delete a.titleInfo, delete a.title, o.push(a));
+        e.channelInfo.channels = o, e.header?.data && removeHeader(e.header.data), e.channelInfo?.moreChannels && (delete e.channelInfo.moreChannels, delete e.channelInfo.channelConfig), log("remove_search main success")
+    }
+    return e
+}
+
+function removeHeader(e) {
+    if (e.items) {
+        var t, a = [];
+        for (t of e.items) "group" == t.category && (t.items = t.items.filter(e => void 0 === e.data?.card_type || 101 === e.data?.card_type || 17 === e.data?.card_type).map(e => (17 === e.data?.card_type && (e.data.col = 1), e)), 0 < t.items.length) && a.push(t);
+        log("remove Header success"), e.items = a
+    }
+    return e
 }
 
 function checkSearchWindow(e) {
-    return !!mainConfig.removeSearchWindow && "card" == e.category && (e.data?.itemid == "finder_window" || e.data?.itemid == 'discover_gallery' || e.data?.itemid == "more_frame" || e.data?.card_type == 208 || e.data?.card_type == 247 || e.data?.card_type == 217 || e.data?.card_type == 101 || e.data?.card_type == 19 || e.data?.mblog?.page_info?.actionlog?.source?.includes("ad"))
+    return !!mainConfig.removeSearchWindow && "card" == e.category && ("finder_window" == e.data?.itemid || "discover_gallery" == e.data?.itemid || "more_frame" == e.data?.itemid || 208 == e.data?.card_type || 236 == e.data?.card_type || 247 == e.data?.card_type || 217 == e.data?.card_type || 101 == e.data?.card_type || 19 == e.data?.card_type || e.data?.mblog?.page_info?.actionlog?.source?.includes("ad") || e.data?.pic?.includes("ads"))
 }
 
 function removeSearch(e) {
-    if (!e.items) return e;
-    let t = [];
-    for (let o of e.items) "feed" == o.category ? isAd(o.data) || (o.data?.page_info?.video_limit && delete o.data.page_info.video_limit, t.push(o)) : "group" == o.category ? (o.items = o.items.filter(e => e.data?.card_type == void 0 || e.data?.card_type === 17), o.items.length > 0 && t.push(o)) : checkSearchWindow(o) || t.push(o);
-    return e.items = t, e.loadedInfo && (e.loadedInfo.searchBarContent = [], e.loadedInfo.headerBack && (e.loadedInfo.headerBack.channelStyleMap = {})), log("remove_search success"), e
+    if (e.items) {
+        var t, a = [];
+        for (t of e.items) "feed" == t.category ? isAd(t.data) || (t.data?.page_info?.video_limit && delete t.data.page_info.video_limit, a.push(t)) : "group" == t.category ? "guess" === t.header?.type && "search" != t.itemExt?.filterType || (t.items = t.items.filter(e => (void 0 === e.data?.card_type || 17 === e.data?.card_type || 10 === e.data?.card_type) && "广告" !== e.data?.content_auth_info?.content_auth_title).map(e => (17 === e.data?.card_type && (e.data.col = 1), e)), 0 < t.items.length && a.push(t)) : checkSearchWindow(t) || a.push(t);
+        e.items = a, e.loadedInfo && (e.loadedInfo.searchBarContent = [], e.loadedInfo.headerBack) && (e.loadedInfo.headerBack.channelStyleMap = {}), log("remove_search success")
+    }
+    return e
 }
 
 function removeMsgAd(e) {
-    if (!e.messages) return;
-    let t = [];
-    for (let o of e.messages) !o.msg_card?.ad_tag && t.push(o);
-    return e.messages = t, e
+    if (e.items) {
+        var t, a = [];
+        for (t of e.items) "hotword" == t.itemId ? (t.items = t.items.filter(e => e?.data?.pic?.includes("com/wb_search")), a.push(t)) : "text" == t.type && t?.text?.content?.includes("实时热点") && a.push(t);
+        e.items = a, e.channelInfo && delete e.channelInfo, log("remove_search success")
+    }
+    return e
 }
 
 function removePage(e) {
-    return removeCards(e), mainConfig.removePinedTrending && e.cards && e.cards.length > 0 && e.cards[0].card_group && (e.cards[0].card_group = e.cards[0].card_group.filter(e => !(e?.actionlog?.ext?.includes("ads_word") || e?.itemid?.includes("t:51") || e?.itemid?.includes("ads_word")))), e
+    return removeCards(e), mainConfig.removePinedTrending && e.cards && 0 < e.cards.length && e.cards[0].card_group && (e.cards[0].card_group = e.cards[0].card_group.filter(e => !(e?.actionlog?.ext?.includes("ads_word") || e?.itemid?.includes("t:51") || e?.itemid?.includes("ads_word")))), e
 }
 
 function removeCards(e) {
     if (e.hotwords && (e.hotwords = []), e.cards) {
-        let t = [];
-        for (let o of e.cards) {
-            e.cardlistInfo?.containerid == "232082type=1" && (17 == o.card_type || 58 == o.card_type || 11 == o.card_type) && (o = {card_type: o.card_type + 1});
-            let i = o.card_group;
-            if (i && i.length > 0) {
-                let a = [];
-                for (let r of i) 118 == r.card_type || isAd(r.mblog) || -1 != JSON.stringify(r).indexOf("res_from:ads") || a.push(r);
-                o.card_group = a, t.push(o)
+        var t, a = [];
+        for (t of e.cards) {
+            "232082type=1" != e.cardlistInfo?.containerid || 17 != t.card_type && 58 != t.card_type && 11 != t.card_type || (o = t.card_type + 1, t = {card_type: o});
+            var o = t.card_group;
+            if (o && 0 < o.length) {
+                var i = [];
+                for (const n of o) 118 == n.card_type || isAd(n.mblog) || -1 == JSON.stringify(n).indexOf("res_from:ads") && i.push(n);
+                t.card_group = i, a.push(t)
             } else {
-                let n = o.card_type;
-                if ([9, 165].indexOf(n) > -1) isAd(o.mblog) || t.push(o); else {
-                    if ([1007, 180].indexOf(n) > -1) continue;
-                    t.push(o)
-                }
+                var r = t.card_type;
+                -1 < [9, 165].indexOf(r) ? isAd(t.mblog) || a.push(t) : -1 < [1007, 180].indexOf(r) || a.push(t)
             }
         }
-        e.cards = t
+        e.cards = a
     }
     e.items && (log("data.items"), removeSearch(e))
 }
 
 function lvZhouHandler(e) {
-    if (!mainConfig.removeLvZhou || !e) return;
-    let t = e.common_struct;
-    if (!t) return;
-    let o = [];
-    for (let i of t) "绿洲" != i.name && o.push(i);
-    e.common_struct = o
+    if (mainConfig.removeLvZhou && e) {
+        var t = e.common_struct;
+        if (t) {
+            var a = [];
+            for (const o of t) "绿洲" != o.name && a.push(o);
+            e.common_struct = a
+        }
+    }
 }
 
 function isBlock(e) {
-    let t = mainConfig.blockIds || [];
-    if (0 === t.length) return !1;
-    let o = e.user.id;
-    for (let i of t) if (i == o) return !0;
+    var t = mainConfig.blockIds || [];
+    if (0 !== t.length) {
+        var a = e.user.id;
+        for (const o of t) if (o == a) return !0
+    }
     return !1
 }
 
 function removeTimeLine(e) {
-    for (let t of ["ad", "advertises", "trends", "headers"]) e[t] && delete e[t];
-    if (!e.statuses) return;
-    let o = [];
-    for (let i of e.statuses) isAd(i) || (lvZhouHandler(i), i.common_struct && delete i.common_struct, i.category ? "group" != i.category && o.push(i) : o.push(i));
-    e.statuses = o
+    for (const a of ["ad", "advertises", "trends", "headers"]) e[a] && delete e[a];
+    if (e.statuses) {
+        var t = [];
+        for (const o of e.statuses) isAd(o) || (lvZhouHandler(o), o.common_struct && delete o.common_struct, o.category && "group" == o.category) || t.push(o);
+        e.statuses = t
+    }
 }
 
 function removeHomeVip(e) {
@@ -268,63 +300,59 @@ function removeVideoRemind(e) {
 }
 
 function itemExtendHandler(e) {
-    if ((mainConfig.removeRelate || mainConfig.removeGood) && e.trend && e.trend.titles) {
-        let t = e.trend.titles.title;
-        mainConfig.removeRelate && "相关推荐" === t ? delete e.trend : mainConfig.removeGood && "博主好物种草" === t && delete e.trend
-    }
-    mainConfig.removeFollow && e.follow_data && (e.follow_data = null), mainConfig.removeRewardItem && e.reward_info && (e.reward_info = null), e.head_cards && delete e.head_cards, e.page_alerts && (e.page_alerts = null);
+    var t;
+    (mainConfig.removeRelate || mainConfig.removeGood) && e.trend && e.trend.titles && (t = e.trend.titles.title, mainConfig.removeRelate && "相关推荐" === t || mainConfig.removeGood && "博主好物种草" === t) && delete e.trend, mainConfig.removeFollow && e.follow_data && (e.follow_data = null), mainConfig.removeRewardItem && e.reward_info && (e.reward_info = null), e.head_cards && delete e.head_cards, e.page_alerts && (e.page_alerts = null);
     try {
-        e.trend.extra_struct.extBtnInfo.btn_picurl.indexOf("timeline_icon_ad_delete") > -1 && delete e.trend
-    } catch (o) {
+        -1 < e.trend.extra_struct.extBtnInfo.btn_picurl.indexOf("timeline_icon_ad_delete") && delete e.trend
+    } catch (e) {
     }
     if (mainConfig.modifyMenus && e.custom_action_list) {
-        let i = [];
-        for (let a of e.custom_action_list) {
-            let r = a.type, n = itemMenusConfig[r];
-            void 0 === n ? i.push(a) : "mblog_menus_copy_url" === r ? i.unshift(a) : n && i.push(a)
+        var a = [];
+        for (const r of e.custom_action_list) {
+            var o = r.type, i = itemMenusConfig[o];
+            void 0 === i ? a.push(r) : "mblog_menus_copy_url" === o ? a.unshift(r) : i && a.push(r)
         }
-        e.custom_action_list = i
+        e.custom_action_list = a
     }
 }
 
 function updateFollowOrder(e) {
     try {
-        for (let t of e.items) if ("mainnums_friends" === t.itemId) {
-            let o = t.click.modules[0].scheme;
-            t.click.modules[0].scheme = o.replace("231093_-_selfrecomm", "231093_-_selffollowed"), log("updateFollowOrder success");
-            return
+        for (var t of e.items) {
+            var a;
+            if ("mainnums_friends" === t.itemId) return a = t.click.modules[0].scheme, t.click.modules[0].scheme = a.replace("231093_-_selfrecomm", "231093_-_selffollowed"), void log("updateFollowOrder success")
         }
-    } catch (i) {
+    } catch (e) {
         console.log("updateFollowOrder fail")
     }
 }
 
-function updateProfileSkin(e, t) {
+function updateProfileSkin(t, e) {
     try {
-        let o = mainConfig[t];
-        if (!o) return;
-        let i = 0;
-        for (let a of e.items) if (a.image) try {
-            dm = a.image.style.darkMode, "alpha" != dm && (a.image.style.darkMode = "alpha"), a.image.iconUrl = o[i++], a.dot && (a.dot = [])
-        } catch (r) {
+        var a = mainConfig[e];
+        if (a) {
+            let e = 0;
+            for (var o of t.items) if (o.image) try {
+                "alpha" != (dm = o.image.style.darkMode) && (o.image.style.darkMode = "alpha"), o.image.iconUrl = a[e++], o.dot && (o.dot = [])
+            } catch (e) {
+            }
+            log("updateProfileSkin success")
         }
-        log("updateProfileSkin success")
-    } catch (n) {
+    } catch (e) {
         console.log("updateProfileSkin fail")
     }
 }
 
 function removeHome(e) {
-    if (!e.items) return e;
-    let t = [];
-    for (let o of e.items) {
-        let i = o.itemId;
-        if ("profileme_mine" == i) mainConfig.removeHomeVip && (o = removeHomeVip(o)), o.header?.vipIcon && delete o.header.vipIcon, updateFollowOrder(o), t.push(o); else if ("100505_-_top8" == i) updateProfileSkin(o, "profileSkin1"), t.push(o); else if ("100505_-_newcreator" == i) "grid" == o.type ? (updateProfileSkin(o, "profileSkin2"), t.push(o)) : mainConfig.removeHomeCreatorTask || t.push(o); else {
-            if ("100505_-_chaohua" != i && "100505_-_manage" != i && "100505_-_recentlyuser" != i) continue;
-            o.images?.length > 0 && (o.images = o.images.filter(e => "100505_-_chaohua" == e.itemId || "100505_-_recentlyuser" == e.itemId)), t.push(o)
+    if (e.items) {
+        var t, a = [];
+        for (t of e.items) {
+            var o = t.itemId;
+            "profileme_mine" == o ? ((t = mainConfig.removeHomeVip ? removeHomeVip(t) : t).header?.vipIcon && delete t.header.vipIcon, updateFollowOrder(t), a.push(t)) : "100505_-_top8" == o ? (updateProfileSkin(t, "profileSkin1"), a.push(t)) : "100505_-_newcreator" == o ? "grid" == t.type ? (updateProfileSkin(t, "profileSkin2"), a.push(t)) : mainConfig.removeHomeCreatorTask || a.push(t) : "100505_-_chaohua" != o && "100505_-_manage" != o && "100505_-_recentlyuser" != o || (0 < t.images?.length && (t.images = t.images.filter(e => "100505_-_chaohua" == e.itemId || "100505_-_recentlyuser" == e.itemId)), a.push(t))
         }
+        e.items = a
     }
-    return e.items = t, e
+    return e
 }
 
 function removeCheckin(e) {
@@ -336,53 +364,58 @@ function removeMediaHomelist(e) {
 }
 
 function removeComments(e) {
-    let t = ["广告", "廣告", "相关内容", "推荐", "热推", "推薦"], o = e.datas || [];
-    if (0 === o.length) return;
-    let i = [];
-    for (let a of o) {
-        let r = a.adType || "";
-        -1 == t.indexOf(r) && 6 != a.type && i.push(a)
+    var t = ["广告", "廣告", "相关内容", "推荐", "热推", "推薦", "荐读"],
+        a = (e.pageHeader && (e.pageHeader.data.items = e.pageHeader.data.items.filter(e => "detail" == e.category)), e.items || []);
+    if (0 !== a.length) {
+        var o = [];
+        for (const r of a) {
+            var i = r.data.adType || "";
+            -1 == t.indexOf(i) && 6 != r.data.card_type && 236 != r.data.card_type && o.push(r)
+        }
+        log("remove 评论区相关和推荐内容"), e.items = o, e.tip_msg && delete e.tip_msg
     }
-    log("remove 评论区相关和推荐内容"), e.datas = i, e.tip_msg && delete e.tip_msg
 }
 
 function containerHandler(e) {
-    mainConfig.removeInterestFriendInTopic && "超话里的好友" === e.card_type_name && (log("remove 超话里的好友"), e.card_group = []), mainConfig.removeInterestTopic && e.itemid && (e.itemid.indexOf("infeed_may_interest_in") > -1 ? (log("remove 感兴趣的超话"), e.card_group = []) : e.itemid.indexOf("infeed_friends_recommend") > -1 && (log("remove 超话好友关注"), e.card_group = []))
+    mainConfig.removeInterestFriendInTopic && "超话里的好友" === e.card_type_name && (log("remove 超话里的好友"), e.card_group = []), mainConfig.removeInterestTopic && e.itemid && (-1 < e.itemid.indexOf("infeed_may_interest_in") ? (log("remove 感兴趣的超话"), e.card_group = []) : -1 < e.itemid.indexOf("infeed_friends_recommend") && (log("remove 超话好友关注"), e.card_group = []))
 }
 
 function userHandler(e) {
-    if (e = removeMainTab(e), !mainConfig.removeInterestUser || !e.items) return e;
-    let t = [];
-    for (let o of e.items) {
-        let i = !0;
-        if ("group" == o.category) try {
-            "可能感兴趣的人" == o.items[0].data.desc && (i = !1)
-        } catch (a) {
+    if (e = removeMainTab(e), mainConfig.removeInterestUser && e.items) {
+        var t, a = [];
+        for (t of e.items) {
+            let e = !0;
+            if ("group" == t.category) try {
+                "可能感兴趣的人" == t.items[0].data.desc && (e = !1)
+            } catch (e) {
+            }
+            e && (t.data?.common_struct && delete t.data.common_struct, a.push(t))
         }
-        i && (o.data?.common_struct && delete o.data.common_struct, t.push(o))
+        e.items = a, log("removeMain sub success")
     }
-    return e.items = t, log("removeMain sub success"), e
+    return e
 }
 
 function nextVideoHandler(e) {
-    if (!e.statuses) return e;
-    let t = [];
-    for (let o of e.statuses) if (!isAd(o)) {
-        let i = ["forward_redpacket_info", "shopping", "float_info", "tags"];
-        for (let a of i) o.video_info?.[a] && delete o.video_info[a];
-        t.push(o)
+    if (e.statuses) {
+        var t, a = [];
+        for (t of e.statuses) if (!isAd(t)) {
+            for (const o of ["forward_redpacket_info", "shopping", "float_info", "tags"]) t.video_info?.[o] && delete t.video_info[o];
+            a.push(t)
+        }
+        e.statuses = a, log("removeMainTab Success")
     }
-    return e.statuses = t, log("removeMainTab Success"), e
+    return e
 }
 
 function tabSkinHandler(e) {
     try {
-        let t = mainConfig.tabIconVersion;
-        if (e.data.canUse = 1, !t || !mainConfig.tabIconPath || t < 100) return;
-        let o = e.data.list;
-        for (let i of o) i.version = t, i.downloadlink = mainConfig.tabIconPath;
-        log("tabSkinHandler success")
-    } catch (a) {
+        var t, a = mainConfig.tabIconVersion;
+        if (e.data.canUse = 1, a && mainConfig.tabIconPath && !(a < 100)) {
+            for (t of e.data.list) t.version = a, t.downloadlink = mainConfig.tabIconPath;
+            log("tabSkinHandler success")
+        }
+    } catch (e) {
         log("tabSkinHandler fail")
     }
 }
@@ -392,14 +425,15 @@ function skinPreviewHandler(e) {
 }
 
 function removeLuaScreenAds(e) {
-    if (!e.cached_ad) return e;
-    for (let t of e.cached_ad.ads) t.start_date = 1893254400, t.show_count = 0, t.duration = 0, t.end_date = 1893340799;
+    if (e.cached_ad) for (var t of e.cached_ad.ads) t.start_date = 1893254400, t.show_count = 0, t.duration = 0, t.end_date = 1893340799;
     return e
 }
 
 function removePhpScreenAds(e) {
-    if (!e.ads) return e;
-    for (let t of (e.show_push_splash_ad = !1, e.background_delay_display_time = 0, e.lastAdShow_delay_display_time = 0, e.realtime_ad_video_stall_time = 0, e.realtime_ad_timeout_duration = 0, e.ads)) t.displaytime = 0, t.displayintervel = 86400, t.allowdaydisplaynum = 0, t.displaynum = 0, t.displaytime = 1, t.begintime = "2029-12-30 00:00:00", t.endtime = "2029-12-30 23:59:59";
+    if (e.ads) {
+        e.show_push_splash_ad = !1, e.background_delay_display_time = 0, e.lastAdShow_delay_display_time = 0, e.realtime_ad_video_stall_time = 0, e.realtime_ad_timeout_duration = 0;
+        for (var t of e.ads) t.displaytime = 0, t.displayintervel = 86400, t.allowdaydisplaynum = 0, t.displaynum = 0, t.displaytime = 1, t.begintime = "2029-12-30 00:00:00", t.endtime = "2029-12-30 23:59:59"
+    }
     return e
 }
 
@@ -415,4 +449,4 @@ if (method) {
     let data = JSON.parse(body.match(/\{.*\}/)[0]);
     new func(data), body = JSON.stringify(data), "removePhpScreenAds" == method && (body = JSON.stringify(data) + "OK")
 }
-$done({body});
+$done({body: body});
