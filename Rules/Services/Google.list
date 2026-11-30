@@ -96,21 +96,21 @@ host-suffix,x.company,Google
 ip-cidr,173.194.0.0/16,Google
 ip-cidr,74.125.0.0/16,Google
 
-# > Google Domestic CDNs
-host,clientservices.googleapis.com,Google Domestic
-host,fonts.googleapis.com,Google Domestic
-host,fonts.gstatic.com,Google Domestic
-host,ocsp.pki.goog,Google Domestic
-host,crl.pki.goog,Google Domestic
-host,redirector.c.bigcache.googleapis.com,Google Domestic
-host,redirector.gvt1.com,Google Domestic
-host,safebrowsing.googleapis.com,Google Domestic
-host,safebrowsing-cache.google.com,Google Domestic
-host-suffix,dl.google.com,Google Domestic
-host-suffix,dl.l.google.com,Google Domestic
-host-suffix,google.cn,Google Domestic
-host-suffix,googletraveladservices.com,Google Domestic
-host-suffix,ssl.gstatic.com,Google Domestic
-host-suffix,tools.google.com,Google Domestic
-host-suffix,tools.l.google.com,Google Domestic
-host-suffix,update.googleapis.com,Google Domestic
+# > GoogleDomestic CDNs
+host,clientservices.googleapis.com,GoogleDomestic
+host,fonts.googleapis.com,GoogleDomestic
+host,fonts.gstatic.com,GoogleDomestic
+host,ocsp.pki.goog,GoogleDomestic
+host,crl.pki.goog,GoogleDomestic
+host,redirector.c.bigcache.googleapis.com,GoogleDomestic
+host,redirector.gvt1.com,GoogleDomestic
+host,safebrowsing.googleapis.com,GoogleDomestic
+host,safebrowsing-cache.google.com,GoogleDomestic
+host-suffix,dl.google.com,GoogleDomestic
+host-suffix,dl.l.google.com,GoogleDomestic
+host-suffix,google.cn,GoogleDomestic
+host-suffix,googletraveladservices.com,GoogleDomestic
+host-suffix,ssl.gstatic.com,GoogleDomestic
+host-suffix,tools.google.com,GoogleDomestic
+host-suffix,tools.l.google.com,GoogleDomestic
+host-suffix,update.googleapis.com,GoogleDomestic

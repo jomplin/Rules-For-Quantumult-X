@@ -34,15 +34,15 @@ ip6-cidr,2620:149::/32,Apple
 ip6-cidr,2a01:b740::/32,Apple
 
 # > Apple Stores
-host,apps.apple.com,Apple Domestic
-host,iosapps.itunes.apple.com,Apple Domestic
-host,osxapps.itunes.apple.com,Apple Domestic
+host,apps.apple.com,AppleDomestic
+host,iosapps.itunes.apple.com,AppleDomestic
+host,osxapps.itunes.apple.com,AppleDomestic
 host-suffix,appsto.re,Apple
 host-suffix,mzstatic.com,Apple
 
 # > Apple Developer
 host-wildcard,appleworldwidedeveloper.*.net,Apple
-host-suffix,adcdownload.apple.com,Apple Domestic
+host-suffix,adcdownload.apple.com,AppleDomestic
 host-suffix,developer.apple.com,Apple
 
 # > Beats
@@ -92,45 +92,45 @@ host-suffix,courier-push-apple.com.akadns.net,Apple
 host-suffix,push.apple.com,Apple
 
 # >> Other Service
-HOST,amp-api.apps.apple.com,Apple Domestic
+HOST,amp-api.apps.apple.com,AppleDomestic
 host,api.smoot.apple.cn,OutSide
 host-suffix,safebrowsing.apple,Apple
 
-# > Apple Music
-host,hls.itunes.apple.com,Apple Music
-host,aod.itunes.apple.com,Apple Music
-host,mvod.itunes.apple.com,Apple Music
-host-suffix,itunes.apple.com,Apple Music
-host-suffix,music.apple.com,Apple Music
-host-suffix,play.itunes.apple.com,Apple Music
-host-suffix,phobos.apple.com,Apple Music
-host-suffix,radio.itunes.apple.com,Apple Music
-host-suffix,radio-activity.itunes.apple.com,Apple Music
-host-suffix,radio-services.itunes.apple.com,Apple Music
-host-suffix,streamingaudio.itunes.apple.com,Apple Music
+# > AppleMusic
+host,hls.itunes.apple.com,AppleMusic
+host,aod.itunes.apple.com,AppleMusic
+host,mvod.itunes.apple.com,AppleMusic
+host-suffix,itunes.apple.com,AppleMusic
+host-suffix,music.apple.com,AppleMusic
+host-suffix,play.itunes.apple.com,AppleMusic
+host-suffix,phobos.apple.com,AppleMusic
+host-suffix,radio.itunes.apple.com,AppleMusic
+host-suffix,radio-activity.itunes.apple.com,AppleMusic
+host-suffix,radio-services.itunes.apple.com,AppleMusic
+host-suffix,streamingaudio.itunes.apple.com,AppleMusic
 
 # > Apple Kit
 host-suffix,apple-cloudkit.com,Apple
-host-suffix,apple-mapkit.com,Apple Domestic
+host-suffix,apple-mapkit.com,AppleDomestic
 host-suffix,apple-livephotoskit.com,Apple
 
 # > Apple Resources Server
 host,testflight.apple.com,Apple
-host-suffix,appldnld.apple.com,Apple Domestic
+host-suffix,appldnld.apple.com,AppleDomestic
 host-suffix,secure-appldnld.apple.com,Apple
 host-suffix,itunesu.assets.itunes.com,OutSide
 
 # > Apple CDNs
-host,updates-http.cdn-apple.com,Apple Domestic
+host,updates-http.cdn-apple.com,AppleDomestic
 host-suffix,apple-support.akadns.net,Apple
 host-suffix,appldnld.apple.com.edgesuite.net,Apple
 host-suffix,apple.com.akadns.net,Apple
-host,adcdownload.apple.com.akadns.net,Apple Domestic
-host-suffix,apple.com.cdn20.com,Apple Domestic
+host,adcdownload.apple.com.akadns.net,AppleDomestic
+host-suffix,apple.com.cdn20.com,AppleDomestic
 host-suffix,apple.com.edgekey.net.globalredir.akadns.net,Apple
-host-suffix,apple.com.mwcname.com,Apple Domestic
-host-suffix,apple.com.mwcloudcdn.com,Apple Domestic
-host-suffix,cdn-apple.com,Apple Domestic
+host-suffix,apple.com.mwcname.com,AppleDomestic
+host-suffix,apple.com.mwcloudcdn.com,AppleDomestic
+host-suffix,cdn-apple.com,AppleDomestic
 host-suffix,cdn-apple.com.akadns.net,Apple
 host-suffix,isu.apple.com.akadns.net,Apple
 host-suffix,itunes-apple.com.akadns.net,OutSide

@@ -167,9 +167,9 @@ QX 的静态组（`static`）写法是 `static = 组名, 候选1, 候选2, ..., 
 | `Final` | `OutSide` → 地区 ×7 → direct | 未命中任何规则的请求 |
 | `Domestic` / `DomesticMedia` | `direct` → `OutSide` → 地区 ×7 | 国内站点 / 国内流媒体 |
 | `Apple` | `direct` → `OutSide` → 地区 ×7 | Apple 服务 |
-| `Apple Domestic` | `direct` → `OutSide` → 地区 ×7 | App Store、系统更新 |
+| `AppleDomestic` | `direct` → `OutSide` → 地区 ×7 | App Store、系统更新 |
 | `AppleAI` | `OutSide` → **美国** → 地区 ×6 → direct | Apple 智能 PCC（有区域准入） |
-| `Apple Music` | **美国** → 香港 → 台湾 → 日本 → … | 曲库/歌词按 IP 地区分发 |
+| `AppleMusic` | **美国** → 香港 → 台湾 → 日本 → … | 曲库/歌词按 IP 地区分发 |
 | `Google` | `OutSide` → 地区 ×7 → direct | Google 全家桶 |
 | `Microsoft` | `direct` → `OutSide` → 地区 ×7 | 微软服务 |
 | `ForeignMedia` | **美国** → 香港 → 日本 → 台湾 → … → `OutSide` → direct | 国际流媒体（Netflix / Abema 等） |
@@ -196,7 +196,7 @@ QX 的静态组（`static`）写法是 `static = 组名, 候选1, 候选2, ..., 
 
 **已知的上游缺陷**
 
-`Rules/Services/Apple.list` 第 5 行 `host-suffix,apple.com,Apple` 排在更具体的规则之前，会让后面 21 条规则永远命中不了，包括 `apps.apple.com → Apple Domestic`、`music.apple.com → Apple Music`。这是上游既有问题（`Sample_v1.5.3.conf` 一样存在），`Sample_v1.5.4.conf` 没有改动 `Apple.list`，只在 `[policy]` 段末写了三种绕过办法（在 `[filter_local]` 加 host 精确规则最省事）。
+`Rules/Services/Apple.list` 第 5 行 `host-suffix,apple.com,Apple` 排在更具体的规则之前，会让后面 21 条规则永远命中不了，包括 `apps.apple.com → AppleDomestic`、`music.apple.com → AppleMusic`。这是上游既有问题（`Sample_v1.5.3.conf` 一样存在），`Sample_v1.5.4.conf` 没有改动 `Apple.list`，只在 `[policy]` 段末写了三种绕过办法（在 `[filter_local]` 加 host 精确规则最省事）。
 
 
 **与 Apple.list 共存（重要）**
