@@ -1,0 +1,20 @@
+# = Apple Intelligence PCC
+# > Apple 智能私有云计算（Private Cloud Compute）专用规则
+# > 来源: https://github.com/Kianuni/AppleFlow (rules/quantumultx/Apple-PCC.list)
+# > 说明: 仅需代理 PCC 相关流量、不使用 Siri AI 扩展时可单独引入此文件
+# > 注意: 切勿开启 MitM，且不要拦截 apple-relay.* 的 UDP/443 (QUIC)
+# > 共存: 需置于 Apple.list 之前，否则 apple.com 子域会被 host-suffix,apple.com 抢先命中
+
+host,gspe1-ssl.ls.apple.com,AppleAI
+host-suffix,issuer.apple.com,AppleAI
+host-suffix,ropes.apple.com,AppleAI
+host,mask-api.icloud.com,AppleAI
+host,mask.icloud.com,AppleAI
+host,mask-h2.icloud.com,AppleAI
+host,ss-cleanup-proxy-prod.us-east-1m.app.apple.com,AppleAI
+host-suffix,app.apple.com,AppleAI
+host-suffix,apple-relay.apple.com,AppleAI
+host-suffix,apple-relay.cloudflare.com,AppleAI
+host-suffix,apple-relay.fastly-edge.com,AppleAI
+host-suffix,apple-relay.akamaized.net,AppleAI
+host-suffix,cp4.cloudflare.com,AppleAI

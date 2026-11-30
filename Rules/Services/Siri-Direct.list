@@ -1,0 +1,11 @@
+# = Siri Direct
+# > Siri 语音与来电筛选直连规则
+# > 来源: https://github.com/Kianuni/AppleFlow (rules/quantumultx/Siri-Direct.list)
+# > 说明: 一般已被 AppleAI.list 首段覆盖，如需确保 Siri 不代理可单独引入并置于最前
+# > 注意: 这些域名严禁代理或使用 Fake-IP，且不要开启旧版 MitM（smoot.apple.com）
+
+host-suffix,guzzoni.apple.com,direct
+host-suffix,siri.apple.com,direct
+host,dejavu.apple.com,direct
+host,sequoia.apple.com,direct
+host-suffix,smoot.apple.com,direct

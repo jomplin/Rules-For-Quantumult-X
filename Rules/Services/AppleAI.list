@@ -1,0 +1,73 @@
+# = Apple Intelligence
+# > AppleFlow All-in-One：Apple 智能 PCC + Siri 扩展 + 视觉智能
+# > 来源: https://github.com/Kianuni/AppleFlow (rules/quantumultx/AppleFlow-All.list)
+# > 说明: 建议配合 policy 中的 AppleAI 策略组使用，并置于 Apple.list 之前
+# > 注意: 切勿对这些域名开启 MitM，且不要拦截 apple-relay.* 的 UDP/443 (QUIC)
+#
+# > 与 Apple.list 共存说明
+# > 1. 本文件全部使用精确 host，不使用 host-suffix,apple.com 一类的宽泛后缀，
+# >    因此不会反向吞掉 Apple.list 的普通网站流量
+# > 2. 顺序要求：本文件必须排在 Apple.list 之前。QX 按「先命中先返回」匹配，
+# >    若排在后面，app.apple.com / issuer.apple.com 等会被 Apple.list 的
+# >    host-suffix,apple.com 抢先命中而落入 Apple 组，本文件对这些域名失效
+# > 3. 本文件内 app.apple.com 等子域仍用 AppleAI 策略，需在 policy 中保留 AppleAI 组
+# > 4. APNs 的 IPv4 /16-/23 段位于 Apple.list 的 ip-cidr,17.0.0.0/8 之内，
+# >    故此处仅声明它未覆盖的 IPv6 /48 段
+
+# >> Siri 与来电筛选（必须直连，严禁代理 / Fake-IP）
+host-suffix,guzzoni.apple.com,direct
+host-suffix,siri.apple.com,direct
+host,dejavu.apple.com,direct
+host,sequoia.apple.com,direct
+host-suffix,smoot.apple.com,direct
+
+# >> APNs 推送（必须直连）
+host-suffix,push.apple.com,direct
+ip6-cidr,2403:300:a42::/48,direct
+ip6-cidr,2403:300:a51::/48,direct
+ip6-cidr,2620:149:a44::/48,direct
+ip6-cidr,2a01:b740:a42::/48,direct
+
+# >> Apple 智能 PCC 与区域准入
+host,gspe1-ssl.ls.apple.com,AppleAI
+host-suffix,issuer.apple.com,AppleAI
+host-suffix,ropes.apple.com,AppleAI
+host,mask-api.icloud.com,AppleAI
+host,mask.icloud.com,AppleAI
+host,mask-h2.icloud.com,AppleAI
+host,ss-cleanup-proxy-prod.us-east-1m.app.apple.com,AppleAI
+host-suffix,app.apple.com,AppleAI
+host-suffix,apple-relay.apple.com,AppleAI
+host-suffix,apple-relay.cloudflare.com,AppleAI
+host-suffix,apple-relay.fastly-edge.com,AppleAI
+host-suffix,apple-relay.akamaized.net,AppleAI
+host-suffix,cp4.cloudflare.com,AppleAI
+
+# >> Siri ChatGPT 扩展
+host-suffix,openai.com,AppleAI
+host-suffix,chatgpt.com,AppleAI
+host-suffix,chat.com,AppleAI
+host-suffix,sora.com,AppleAI
+host-suffix,oaistatic.com,AppleAI
+host-suffix,oaiusercontent.com,AppleAI
+host-suffix,oaistatsig.com,AppleAI
+host-suffix,openai.com.cdn.cloudflare.net,AppleAI
+host,openai-api.arkoselabs.com,AppleAI
+host-suffix,chatgpt.livekit.cloud,AppleAI
+host-suffix,host.livekit.cloud,AppleAI
+host-suffix,turn.livekit.cloud,AppleAI
+
+# >> 视觉智能 / 第三方 AI 扩展
+host,lens.google.com,AppleAI
+host-suffix,gemini.google.com,AppleAI
+host,gemini.gstatic.com,AppleAI
+host,generativelanguage.googleapis.com,AppleAI
+host,proactivebackend-pa.googleapis.com,AppleAI
+host,robinfrontend-pa.googleapis.com,AppleAI
+host,aistudio.google.com,AppleAI
+host,alkalimakersuite-pa.clients6.google.com,AppleAI
+host-suffix,deepmind.google,AppleAI
+host-suffix,anthropic.com,AppleAI
+host-suffix,claude.ai,AppleAI
+host-suffix,claude.com,AppleAI
+host-suffix,claudeusercontent.com,AppleAI

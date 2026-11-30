@@ -1,0 +1,30 @@
+# = Apple AI Extensions
+# > Siri ChatGPT 扩展 + 视觉智能 + 第三方 AI 扩展
+# > 来源: https://github.com/Kianuni/AppleFlow (rules/quantumultx/Apple-AI-Ext.list)
+# > 说明: 不含 PCC 与直连规则，适合已有 PCC 策略单独分流「AI 扩展」的场景
+
+host-suffix,openai.com,AppleAI
+host-suffix,chatgpt.com,AppleAI
+host-suffix,chat.com,AppleAI
+host-suffix,sora.com,AppleAI
+host-suffix,oaistatic.com,AppleAI
+host-suffix,oaiusercontent.com,AppleAI
+host-suffix,oaistatsig.com,AppleAI
+host-suffix,openai.com.cdn.cloudflare.net,AppleAI
+host,openai-api.arkoselabs.com,AppleAI
+host-suffix,chatgpt.livekit.cloud,AppleAI
+host-suffix,host.livekit.cloud,AppleAI
+host-suffix,turn.livekit.cloud,AppleAI
+host,lens.google.com,AppleAI
+host-suffix,gemini.google.com,AppleAI
+host,gemini.gstatic.com,AppleAI
+host,generativelanguage.googleapis.com,AppleAI
+host,proactivebackend-pa.googleapis.com,AppleAI
+host,robinfrontend-pa.googleapis.com,AppleAI
+host,aistudio.google.com,AppleAI
+host,alkalimakersuite-pa.clients6.google.com,AppleAI
+host-suffix,deepmind.google,AppleAI
+host-suffix,anthropic.com,AppleAI
+host-suffix,claude.ai,AppleAI
+host-suffix,claude.com,AppleAI
+host-suffix,claudeusercontent.com,AppleAI

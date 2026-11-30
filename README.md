@@ -144,13 +144,28 @@
 4. DomesticMedia.list - 国内流媒体（可不加）
 5. Global.list - 国际网站/应用
 6. Apple.list - Apple 服务（可不加）
-7. China.list - 国内网站/应用
+7. AppleAI.list - Apple 智能 / Siri AI 扩展（可不加，需在 Apple.list 之前）
+8. China.list - 国内网站/应用
 ```
 
 **说明**
 
 - 如若**不需要**观看哔哩哔哩、爱奇艺面向港澳台的限定内容可不加「DomesticMedia.list」。
 - 如若**不需要**代理 Apple 服务可不加「Apple.list」，若加入必须在「Global.list」和「China.list」之间。
+- 「AppleAI.list」来自 [Kianuni/AppleFlow](https://github.com/Kianuni/AppleFlow)，整合了 Apple 智能 PCC、Siri ChatGPT 扩展与视觉智能规则，需要额外建立 `AppleAI` 策略组并指向境外节点。若只需要 PCC 部分可改用「AppleAI-PCC.list」，只要 AI 扩展可改用「AppleAI-Ext.list」，只要 Siri 直连可改用「Siri-Direct.list」。
+- 如需开箱即用的 Apple 智能配置，可直接使用仓库根目录的 **`Sample_v1.5.4.conf`**，它已包含 `AppleAI` 策略组与正确的规则顺序；原 `Sample_v1.5.3.conf` 保持不变。
+
+**与 Apple.list 共存（重要）**
+
+`Apple.list` 中的 `host-suffix,apple.com,Apple` 会覆盖整个 apple.com 域名树。QX 的分流规则按**从上到下、先命中先返回**匹配，所以这里的做法不是去裁剪 `Apple.list`，而是**把 `AppleAI.list` 排在它前面**：
+
+- ✅ `AppleAI.list` → `Apple.list` → `China.list`（正确）
+- ❌ `Apple.list` → `AppleAI.list`（`app.apple.com`、`issuer.apple.com` 等会被 Apple 组抢走）
+
+按此顺序，两边各取所需：`AppleAI.list` 的 15 个 apple.com 子域（`issuer` / `ropes` / `apple-relay` / `mask-api` …）与第三方 AI 服务（`openai.com` / `claude.ai` / `gemini.google.com` …）走 `AppleAI` 组；其余 Apple 站点仍走 `Apple` 组，`Apple.list` 本身**无需任何修改**。
+
+另外两点：`AppleAI.list` 首段的 Siri / 来电筛选与 APNs 规则策略为 `direct`，即使 `AppleAI` 组被设成代理也会强制直连，这是有意为之；`gspe1-ssl.ls.apple.com` 因 `Apple.list` 的 `host-suffix,ls.apple.com` 也会命中，同样依赖上述顺序才能归到 `AppleAI`。
+
 - 如需细化流媒体如「Youtube.list」需要加在「ForeignMedia.list」之前。
 - 如需应用类的如「Telegram.list、Google.list、PayPal.list」需要加在「Global.list」之前。
 
@@ -259,6 +274,10 @@ Repository
 │  ├── /Region/
 │  ├── /Services/
 │  │  ├── /SNS/   -> SNS 规则
+│  │  ├── AppleAI.list -> Apple 智能 PCC + Siri AI 扩展（来源 AppleFlow）
+│  │  ├── AppleAI-PCC.list -> 仅 PCC 私有云计算
+│  │  ├── AppleAI-Ext.list -> 仅 Siri / 视觉智能扩展
+│  │  ├── Siri-Direct.list -> Siri 语音与来电筛选直连
 │  │  ├── ....    -> 详细规则
 ├── /Scripts/   -> 内容请参见文件夹内 README
 ├── LICENSE
