@@ -155,6 +155,39 @@
 - 「AppleAI.list」来自 [Kianuni/AppleFlow](https://github.com/Kianuni/AppleFlow)，整合了 Apple 智能 PCC、Siri ChatGPT 扩展与视觉智能规则，需要额外建立 `AppleAI` 策略组并指向境外节点。若只需要 PCC 部分可改用「AppleAI-PCC.list」，只要 AI 扩展可改用「AppleAI-Ext.list」，只要 Siri 直连可改用「Siri-Direct.list」。
 - 如需开箱即用的 Apple 智能配置，可直接使用仓库根目录的 **`Sample_v1.5.4.conf`**，它已包含 `AppleAI` 策略组与正确的规则顺序；原 `Sample_v1.5.3.conf` 保持不变。
 
+## 策略组自定义（Sample_v1.5.4.conf）
+
+> 这一段讲的是「怎么不改配置文件，也能在 QX 界面上把每条分流切到想要的地区」。
+
+QX 的静态组（`static`）写法是 `static = 组名, 候选1, 候选2, ..., img-url=...`，**第一个候选就是默认选中项**。`Sample_v1.5.4.conf` 把每个业务组都扩成了同一套候选，所以换线路只需在 QX 首页点开组挑一下：
+
+| 策略组 | 候选列表（左为默认） | 用途 |
+| --- | --- | --- |
+| `OutSide` | 地区 ×7 → direct | 地区聚合组，选它等于「按地区走」 |
+| `Final` | `OutSide` → 地区 ×7 → direct | 未命中任何规则的请求 |
+| `Domestic` / `DomesticMedia` | `direct` → `OutSide` → 地区 ×7 | 国内站点 / 国内流媒体 |
+| `Apple` | `direct` → `OutSide` → 地区 ×7 | Apple 服务 |
+| `Apple Domestic` | `direct` → `OutSide` → 地区 ×7 | App Store、系统更新 |
+| `AppleAI` | `OutSide` → **美国** → 地区 ×6 → direct | Apple 智能 PCC（有区域准入） |
+| `Apple Music` | **美国** → 香港 → 台湾 → 日本 → … | 曲库/歌词按 IP 地区分发 |
+| `Google` | `OutSide` → 地区 ×7 → direct | Google 全家桶 |
+| `Microsoft` | `direct` → `OutSide` → 地区 ×7 | 微软服务 |
+| `ForeignMedia` | `OutSide` → **美国** → 香港 → 日本 → 台湾 → … | 国际流媒体（Netflix / Abema 等） |
+| `Hijacking` / `Advertising` | **`reject`** → `direct` → 地区 ×7 → `OutSide` | 拦截类，可一键放行 |
+
+三个要点：
+
+1. **`Hijacking` / `Advertising` 有 `reject` 和 `direct` 两个出口。** 默认 `reject`（拦截）。遇到误杀（某个 App 打不开、某网页加载不出来），先把这个组切到 `direct` 试一下，能通就说明是规则误伤，不必急着删规则。
+2. **`ForeignMedia` 有了独立策略组。** 原来它只有 `[filter_remote]` 里的 `force-policy=OutSide`，等于锁死跟全局走；现在组内可以直接选美国 / 日本 / 香港，看不同平台的地区限定内容不用再改配置。
+3. **`force-policy` 会架空策略组。** 带 `force-policy` 的条目会忽略列表文件里的策略并强制覆盖，界面上选什么都没用。所以 `Sample_v1.5.4.conf` 只给两个条目保留它：`Global.list`（本来就没有独立组）和 `DomesticMedia.list`（有意锁死直连，避免国内视频被判定异地）。想看 B 站港澳台限定内容时，把 `DomesticMedia` 那条末尾的 `force-policy=direct` 删掉即可。
+
+> 另一个常见问题：地区组里没有节点。这几乎都是 `[server_remote]` 还留着模板占位 `https://example.com/subscribe.snippet`，或者节点名里没有「香港 / HK / Hong Kong」这类关键词。组内节点是用 `resource-tag-regex`（订阅名）+ `server-tag-regex`（节点名）自动筛的，两个都得对上。
+
+**已知的上游缺陷**
+
+`Rules/Services/Apple.list` 第 5 行 `host-suffix,apple.com,Apple` 排在更具体的规则之前，会让后面 21 条规则永远命中不了，包括 `apps.apple.com → Apple Domestic`、`music.apple.com → Apple Music`。这是上游既有问题（`Sample_v1.5.3.conf` 一样存在），`Sample_v1.5.4.conf` 没有改动 `Apple.list`，只在 `[policy]` 段末写了三种绕过办法（在 `[filter_local]` 加 host 精确规则最省事）。
+
+
 **与 Apple.list 共存（重要）**
 
 `Apple.list` 中的 `host-suffix,apple.com,Apple` 会覆盖整个 apple.com 域名树。QX 的分流规则按**从上到下、先命中先返回**匹配，所以这里的做法不是去裁剪 `Apple.list`，而是**把 `AppleAI.list` 排在它前面**：
