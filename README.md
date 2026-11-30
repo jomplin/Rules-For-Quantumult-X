@@ -172,14 +172,25 @@ QX 的静态组（`static`）写法是 `static = 组名, 候选1, 候选2, ..., 
 | `Apple Music` | **美国** → 香港 → 台湾 → 日本 → … | 曲库/歌词按 IP 地区分发 |
 | `Google` | `OutSide` → 地区 ×7 → direct | Google 全家桶 |
 | `Microsoft` | `direct` → `OutSide` → 地区 ×7 | 微软服务 |
-| `ForeignMedia` | `OutSide` → **美国** → 香港 → 日本 → 台湾 → … | 国际流媒体（Netflix / Abema 等） |
+| `ForeignMedia` | **美国** → 香港 → 日本 → 台湾 → … → `OutSide` → direct | 国际流媒体（Netflix / Abema 等） |
 | `Hijacking` / `Advertising` | **`reject`** → `direct` → 地区 ×7 → `OutSide` | 拦截类，可一键放行 |
+
+> 全表只有 `Hijacking` / `Advertising` 两组带 `reject`，因为只有它们是拦截类。其余组一律是「7 个地区组 + `OutSide` + `direct`」，**没有任何一组应该显示成 `direct / proxy / reject` 三项**。如果你在 QX 里看到那种三选一的形态，说明加载的还是旧配置，排查顺序见下。
 
 三个要点：
 
 1. **`Hijacking` / `Advertising` 有 `reject` 和 `direct` 两个出口。** 默认 `reject`（拦截）。遇到误杀（某个 App 打不开、某网页加载不出来），先把这个组切到 `direct` 试一下，能通就说明是规则误伤，不必急着删规则。
 2. **`ForeignMedia` 有了独立策略组。** 原来它只有 `[filter_remote]` 里的 `force-policy=OutSide`，等于锁死跟全局走；现在组内可以直接选美国 / 日本 / 香港，看不同平台的地区限定内容不用再改配置。
 3. **`force-policy` 会架空策略组。** 带 `force-policy` 的条目会忽略列表文件里的策略并强制覆盖，界面上选什么都没用。所以 `Sample_v1.5.4.conf` 只给两个条目保留它：`Global.list`（本来就没有独立组）和 `DomesticMedia.list`（有意锁死直连，避免国内视频被判定异地）。想看 B 站港澳台限定内容时，把 `DomesticMedia` 那条末尾的 `force-policy=direct` 删掉即可。
+
+**策略组显示的组名不对 / 只有三项怎么办**
+
+按顺序排查：
+
+1. 确认加载的是 `Sample_v1.5.4.conf`，而不是旧的 `Sample_v1.5.3.conf`；
+2. QX 里编辑配置 → 右上角**保存** → 整份配置**重新载入**。只点「更新订阅」只会刷新节点，不会重读 `[policy]`；
+3. 旧的策略组选择会存本地，必要时删掉该组重建，或在组内重新点选一次；
+4. 通过订阅链接拉取的话，CDN 有缓存，链接后加 `?t=时间戳` 强制刷新。
 
 > 另一个常见问题：地区组里没有节点。这几乎都是 `[server_remote]` 还留着模板占位 `https://example.com/subscribe.snippet`，或者节点名里没有「香港 / HK / Hong Kong」这类关键词。组内节点是用 `resource-tag-regex`（订阅名）+ `server-tag-regex`（节点名）自动筛的，两个都得对上。
 
