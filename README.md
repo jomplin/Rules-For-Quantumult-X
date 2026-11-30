@@ -165,14 +165,14 @@ QX 的静态组（`static`）写法是 `static = 组名, 候选1, 候选2, ..., 
 | --- | --- | --- |
 | `OutSide` | 地区 ×7 → direct | 地区聚合组，选它等于「按地区走」 |
 | `Final` | `OutSide` → 地区 ×7 → direct | 未命中任何规则的请求 |
-| `Domestic` / `DomesticMedia` | `direct` → `OutSide` → 地区 ×7 | 国内站点 / 国内流媒体 |
+| `Domestic` / `Domestic Media` | `direct` → `OutSide` → 地区 ×7 | 国内站点 / 国内流媒体 |
 | `Apple` | `direct` → `OutSide` → 地区 ×7 | Apple 服务 |
-| `AppleDomestic` | `direct` → `OutSide` → 地区 ×7 | App Store、系统更新 |
+| `Apple Domestic` | `direct` → `OutSide` → 地区 ×7 | App Store、系统更新 |
 | `AppleAI` | `OutSide` → **美国** → 地区 ×6 → direct | Apple 智能 PCC（有区域准入） |
-| `AppleMusic` | **美国** → 香港 → 台湾 → 日本 → … | 曲库/歌词按 IP 地区分发 |
+| `Apple Music` | **美国** → 香港 → 台湾 → 日本 → … | 曲库/歌词按 IP 地区分发 |
 | `Google` | `OutSide` → 地区 ×7 → direct | Google 全家桶 |
 | `Microsoft` | `direct` → `OutSide` → 地区 ×7 | 微软服务 |
-| `ForeignMedia` | **美国** → 香港 → 日本 → 台湾 → … → `OutSide` → direct | 国际流媒体（Netflix / Abema 等） |
+| `Foreign Media` | **美国** → 香港 → 日本 → 台湾 → … → `OutSide` → direct | 国际流媒体（Netflix / Abema 等） |
 | `Hijacking` / `Advertising` | **`reject`** → `direct` → 地区 ×7 → `OutSide` | 拦截类，可一键放行 |
 
 > 全表只有 `Hijacking` / `Advertising` 两组带 `reject`，因为只有它们是拦截类。其余组一律是「7 个地区组 + `OutSide` + `direct`」，**没有任何一组应该显示成 `direct / proxy / reject` 三项**。如果你在 QX 里看到那种三选一的形态，说明加载的还是旧配置，排查顺序见下。
@@ -180,8 +180,8 @@ QX 的静态组（`static`）写法是 `static = 组名, 候选1, 候选2, ..., 
 三个要点：
 
 1. **`Hijacking` / `Advertising` 有 `reject` 和 `direct` 两个出口。** 默认 `reject`（拦截）。遇到误杀（某个 App 打不开、某网页加载不出来），先把这个组切到 `direct` 试一下，能通就说明是规则误伤，不必急着删规则。
-2. **`ForeignMedia` 有了独立策略组。** 原来它只有 `[filter_remote]` 里的 `force-policy=OutSide`，等于锁死跟全局走；现在组内可以直接选美国 / 日本 / 香港，看不同平台的地区限定内容不用再改配置。
-3. **`force-policy` 会架空策略组。** 带 `force-policy` 的条目会忽略列表文件里的策略并强制覆盖，界面上选什么都没用。所以 `Sample_v1.5.4.conf` 只给两个条目保留它：`Global.list`（本来就没有独立组）和 `DomesticMedia.list`（有意锁死直连，避免国内视频被判定异地）。想看 B 站港澳台限定内容时，把 `DomesticMedia` 那条末尾的 `force-policy=direct` 删掉即可。
+2. **`Foreign Media` 有了独立策略组。** 原来它只有 `[filter_remote]` 里的 `force-policy=OutSide`，等于锁死跟全局走；现在组内可以直接选美国 / 日本 / 香港，看不同平台的地区限定内容不用再改配置。
+3. **`force-policy` 会架空策略组。** 带 `force-policy` 的条目会忽略列表文件里的策略并强制覆盖，界面上选什么都没用。所以 `Sample_v1.5.4.conf` 只给两个条目保留它：`Global.list`（本来就没有独立组）和 `Domestic Media.list`（有意锁死直连，避免国内视频被判定异地）。想看 B 站港澳台限定内容时，把 `Domestic Media` 那条末尾的 `force-policy=direct` 删掉即可。
 
 **策略组显示的组名不对 / 只有三项怎么办**
 
@@ -196,7 +196,7 @@ QX 的静态组（`static`）写法是 `static = 组名, 候选1, 候选2, ..., 
 
 **已知的上游缺陷**
 
-`Rules/Services/Apple.list` 第 5 行 `host-suffix,apple.com,Apple` 排在更具体的规则之前，会让后面 21 条规则永远命中不了，包括 `apps.apple.com → AppleDomestic`、`music.apple.com → AppleMusic`。这是上游既有问题（`Sample_v1.5.3.conf` 一样存在），`Sample_v1.5.4.conf` 没有改动 `Apple.list`，只在 `[policy]` 段末写了三种绕过办法（在 `[filter_local]` 加 host 精确规则最省事）。
+`Rules/Services/Apple.list` 第 5 行 `host-suffix,apple.com,Apple` 排在更具体的规则之前，会让后面 21 条规则永远命中不了，包括 `apps.apple.com → Apple Domestic`、`music.apple.com → Apple Music`。这是上游既有问题（`Sample_v1.5.3.conf` 一样存在），`Sample_v1.5.4.conf` 没有改动 `Apple.list`，只在 `[policy]` 段末写了三种绕过办法（在 `[filter_local]` 加 host 精确规则最省事）。
 
 
 **与 Apple.list 共存（重要）**

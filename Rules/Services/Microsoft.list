@@ -231,7 +231,7 @@ host-keyword,skydrive,Microsoft
 host-keyword,1drv,Microsoft
 host-keyword,sharepoint,Microsoft
 host-suffix,sharepoint.com,Microsoft
-host-suffix,sharepoint.cn,MicrosoftDomestic
+host-suffix,sharepoint.cn,Microsoft Domestic
 host-suffix,sharepointonline.com,Microsoft
 host-suffix,svc.ms,Microsoft
 
@@ -477,14 +477,14 @@ host-suffix,windowssearch.com,Microsoft
 host-suffix,yammer.com,Microsoft
 host-suffix,yammerusercontent.com,Microsoft
 
-# > MicrosoftDomestics
-host-suffix,bj1.api.bing.com,MicrosoftDomestic
-host-suffix,azure.cn,MicrosoftDomestic
-host-suffix,download.microsoft.com,MicrosoftDomestic
-host-suffix,download.visualstudio.microsoft.com,MicrosoftDomestic
-host-suffix,msftconnecttest.com,MicrosoftDomestic
-host-suffix,tlu.dl.delivery.mp.microsoft.com,MicrosoftDomestic
-host-suffix,windowsupdate.com,MicrosoftDomestic
+# > Microsoft Domestics
+host-suffix,bj1.api.bing.com,Microsoft Domestic
+host-suffix,azure.cn,Microsoft Domestic
+host-suffix,download.microsoft.com,Microsoft Domestic
+host-suffix,download.visualstudio.microsoft.com,Microsoft Domestic
+host-suffix,msftconnecttest.com,Microsoft Domestic
+host-suffix,tlu.dl.delivery.mp.microsoft.com,Microsoft Domestic
+host-suffix,windowsupdate.com,Microsoft Domestic
 
 # > Microsoft CDNs
 host-suffix,aka.ms,Microsoft

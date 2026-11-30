@@ -1,13 +1,13 @@
-# > AppleMusic
-user-agent,Music*,AppleMusic
-host-suffix,applemusic.com,AppleMusic
-host-suffix,blobstore.apple.com,AppleMusic
-host-suffix,music.apple.com,AppleMusic
-host,aod.itunes.apple.com,AppleMusic
-host,aod-ssl.itunes.apple.com,AppleMusic
-host,audio.itunes.apple.com,AppleMusic
-host,audio-ssl.itunes.apple.com,AppleMusic
-host,mvod.itunes.apple.com,AppleMusic
-host,streamingaudio.itunes.apple.com,AppleMusic
+# > Apple Music
+user-agent,Music*,Apple Music
+host-suffix,applemusic.com,Apple Music
+host-suffix,blobstore.apple.com,Apple Music
+host-suffix,music.apple.com,Apple Music
+host,aod.itunes.apple.com,Apple Music
+host,aod-ssl.itunes.apple.com,Apple Music
+host,audio.itunes.apple.com,Apple Music
+host,audio-ssl.itunes.apple.com,Apple Music
+host,mvod.itunes.apple.com,Apple Music
+host,streamingaudio.itunes.apple.com,Apple Music
 # iCloud Music Library
-host-suffix,blobstore.apple.com,AppleMusic
+host-suffix,blobstore.apple.com,Apple Music

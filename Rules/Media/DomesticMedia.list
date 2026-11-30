@@ -1,255 +1,255 @@
-# > All DomesticMedia
+# > All Domestic Media
 
 # >> BiliBili
-user-agent,*bili*,DomesticMedia
-user-agent,bili*,DomesticMedia
-user-agent,DomesticMedia*,DomesticMedia
-user-agent,bili-inter*,DomesticMedia
-host-suffix,DomesticMedia.cc,DomesticMedia
-host-suffix,DomesticMedia.cn,DomesticMedia
-host-suffix,DomesticMedia.co,DomesticMedia
-host-suffix,DomesticMedia.com,DomesticMedia
-host-suffix,DomesticMedia.net,DomesticMedia
-host-suffix,DomesticMedia.tv,DomesticMedia
-host-suffix,biliapi.com,DomesticMedia
-host-suffix,biliapi.net,DomesticMedia
-host-suffix,biliintl.com,DomesticMedia
-host-suffix,acg.tv,DomesticMedia
-host-suffix,acgvideo.com,DomesticMedia
-host-suffix,animetamashi.cn,DomesticMedia
-host-suffix,animetamashi.com,DomesticMedia
-host-suffix,anitama.cn,DomesticMedia
-host-suffix,anitama.net,DomesticMedia
-host-suffix,b23.tv,DomesticMedia
-host-suffix,baka.im,DomesticMedia
-host-suffix,bigfun.cn,DomesticMedia
-host-suffix,bigfunapp.cn,DomesticMedia
-host-suffix,bili22.cn,DomesticMedia
-host-suffix,bili2233.cn,DomesticMedia
-host-suffix,bili23.cn,DomesticMedia
-host-suffix,bili33.cn,DomesticMedia
-host-suffix,bilicdn1.com,DomesticMedia
-host-suffix,bilicdn2.com,DomesticMedia
-host-suffix,bilicdn3.com,DomesticMedia
-host-suffix,bilicdn4.com,DomesticMedia
-host-suffix,bilicdn5.com,DomesticMedia
-host-suffix,biliimg.com,DomesticMedia
-host-suffix,hdslb.com,DomesticMedia
-host-suffix,hdslb.com.w.kunlunhuf.com,DomesticMedia
-host-suffix,hdslb.com.w.kunlunpi.com,DomesticMedia
-host-suffix,hdslb.net,DomesticMedia
-host-suffix,hdslb.org,DomesticMedia
-host-suffix,maoercdn.com,DomesticMedia
-host-suffix,mcbbs.net,DomesticMedia
-host-suffix,mincdn.com,DomesticMedia
-host-suffix,smtcdns.net,DomesticMedia
-host-suffix,p-bstarstatic.akamaized.net,DomesticMedia
-host-suffix,p.bstarstatic.com,DomesticMedia
-host-suffix,upos-bstar-mirrorakam.akamaized.net,DomesticMedia
-host-suffix,upos-bstar1-mirrorakam.akamaized.net,DomesticMedia
-host-suffix,upos-hz-mirrorakam.akamaized.net,DomesticMedia
-host-suffix,biligame.com,DomesticMedia
-host-suffix,biligame.net,DomesticMedia
-host-suffix,biligame.cn,DomesticMedia
-host-suffix,biligame.co,DomesticMedia
-host-suffix,DomesticMediagame.cn,DomesticMedia
-host-suffix,DomesticMediagame.co,DomesticMedia
-host-suffix,DomesticMediagame.net,DomesticMedia
-host-suffix,biligo.com,DomesticMedia
-host-suffix,bilicomics.com,DomesticMedia
-host-suffix,DomesticMediapay.cn,DomesticMedia
-host-suffix,DomesticMediapay.com,DomesticMedia
-host-suffix,corari.com,DomesticMedia
-host-suffix,dreamcast.hk,DomesticMedia
-host-suffix,dyhgames.com,DomesticMedia
-host-suffix,im9.com,DomesticMedia
-host-suffix,sharejoytech.com,DomesticMedia
-host-suffix,yo9.com,DomesticMedia
-ip-cidr,45.43.32.234/32,DomesticMedia
-ip-cidr,106.75.74.76/32,DomesticMedia
-ip-cidr,111.206.25.147/32,DomesticMedia
-ip-cidr,119.3.238.64/32,DomesticMedia
-ip-cidr,119.29.29.29/32,DomesticMedia
-ip-cidr,120.92.108.182/32,DomesticMedia
-ip-cidr,120.92.113.99/32,DomesticMedia
-ip-cidr,120.92.153.217/32,DomesticMedia
-ip-cidr,128.1.62.200/32,DomesticMedia
-ip-cidr,128.1.62.201/32,DomesticMedia
-ip-cidr,134.175.207.130/32,DomesticMedia
-ip-cidr,150.116.92.250/32,DomesticMedia
-ip-cidr,164.52.76.18/32,DomesticMedia
-ip-cidr,203.107.1.0/24,DomesticMedia
+user-agent,*bili*,Domestic Media
+user-agent,bili*,Domestic Media
+user-agent,Domestic Media*,Domestic Media
+user-agent,bili-inter*,Domestic Media
+host-suffix,Domestic Media.cc,Domestic Media
+host-suffix,Domestic Media.cn,Domestic Media
+host-suffix,Domestic Media.co,Domestic Media
+host-suffix,Domestic Media.com,Domestic Media
+host-suffix,Domestic Media.net,Domestic Media
+host-suffix,Domestic Media.tv,Domestic Media
+host-suffix,biliapi.com,Domestic Media
+host-suffix,biliapi.net,Domestic Media
+host-suffix,biliintl.com,Domestic Media
+host-suffix,acg.tv,Domestic Media
+host-suffix,acgvideo.com,Domestic Media
+host-suffix,animetamashi.cn,Domestic Media
+host-suffix,animetamashi.com,Domestic Media
+host-suffix,anitama.cn,Domestic Media
+host-suffix,anitama.net,Domestic Media
+host-suffix,b23.tv,Domestic Media
+host-suffix,baka.im,Domestic Media
+host-suffix,bigfun.cn,Domestic Media
+host-suffix,bigfunapp.cn,Domestic Media
+host-suffix,bili22.cn,Domestic Media
+host-suffix,bili2233.cn,Domestic Media
+host-suffix,bili23.cn,Domestic Media
+host-suffix,bili33.cn,Domestic Media
+host-suffix,bilicdn1.com,Domestic Media
+host-suffix,bilicdn2.com,Domestic Media
+host-suffix,bilicdn3.com,Domestic Media
+host-suffix,bilicdn4.com,Domestic Media
+host-suffix,bilicdn5.com,Domestic Media
+host-suffix,biliimg.com,Domestic Media
+host-suffix,hdslb.com,Domestic Media
+host-suffix,hdslb.com.w.kunlunhuf.com,Domestic Media
+host-suffix,hdslb.com.w.kunlunpi.com,Domestic Media
+host-suffix,hdslb.net,Domestic Media
+host-suffix,hdslb.org,Domestic Media
+host-suffix,maoercdn.com,Domestic Media
+host-suffix,mcbbs.net,Domestic Media
+host-suffix,mincdn.com,Domestic Media
+host-suffix,smtcdns.net,Domestic Media
+host-suffix,p-bstarstatic.akamaized.net,Domestic Media
+host-suffix,p.bstarstatic.com,Domestic Media
+host-suffix,upos-bstar-mirrorakam.akamaized.net,Domestic Media
+host-suffix,upos-bstar1-mirrorakam.akamaized.net,Domestic Media
+host-suffix,upos-hz-mirrorakam.akamaized.net,Domestic Media
+host-suffix,biligame.com,Domestic Media
+host-suffix,biligame.net,Domestic Media
+host-suffix,biligame.cn,Domestic Media
+host-suffix,biligame.co,Domestic Media
+host-suffix,Domestic Mediagame.cn,Domestic Media
+host-suffix,Domestic Mediagame.co,Domestic Media
+host-suffix,Domestic Mediagame.net,Domestic Media
+host-suffix,biligo.com,Domestic Media
+host-suffix,bilicomics.com,Domestic Media
+host-suffix,Domestic Mediapay.cn,Domestic Media
+host-suffix,Domestic Mediapay.com,Domestic Media
+host-suffix,corari.com,Domestic Media
+host-suffix,dreamcast.hk,Domestic Media
+host-suffix,dyhgames.com,Domestic Media
+host-suffix,im9.com,Domestic Media
+host-suffix,sharejoytech.com,Domestic Media
+host-suffix,yo9.com,Domestic Media
+ip-cidr,45.43.32.234/32,Domestic Media
+ip-cidr,106.75.74.76/32,Domestic Media
+ip-cidr,111.206.25.147/32,Domestic Media
+ip-cidr,119.3.238.64/32,Domestic Media
+ip-cidr,119.29.29.29/32,Domestic Media
+ip-cidr,120.92.108.182/32,Domestic Media
+ip-cidr,120.92.113.99/32,Domestic Media
+ip-cidr,120.92.153.217/32,Domestic Media
+ip-cidr,128.1.62.200/32,Domestic Media
+ip-cidr,128.1.62.201/32,Domestic Media
+ip-cidr,134.175.207.130/32,Domestic Media
+ip-cidr,150.116.92.250/32,Domestic Media
+ip-cidr,164.52.76.18/32,Domestic Media
+ip-cidr,203.107.1.0/24,Domestic Media
 # >> B站 PCDN 屏蔽
 host-suffix, v1d.szbdyd.com, reject
 host-suffix, mcdn.bilivideo.cn, reject
 
 # >> iQiyi
-host-suffix,71.am,DomesticMedia
-host-suffix,71.am.com,DomesticMedia
-host-suffix,71edge.com,DomesticMedia
-host-suffix,71edge.net,DomesticMedia
-host-suffix,aianno.cn,DomesticMedia
-host-suffix,aianno.com,DomesticMedia
-host-suffix,aiQiyicloud-mgmt.com,DomesticMedia
-host-suffix,aiQiyicloud.com,DomesticMedia
-host-suffix,aiQiyicloud.net,DomesticMedia
-host-suffix,baiying.com,DomesticMedia
-host-suffix,gitv.cn,DomesticMedia
-host-suffix,gitv.tv,DomesticMedia
-host-suffix,ibkstore.com,DomesticMedia
-host-suffix,iq.com,DomesticMedia
-host-suffix,iqiyi.com,DomesticMedia
-host-suffix,iqiyi.demo.uwp,DomesticMedia
-host-suffix,iqiyiedge.com,DomesticMedia
-host-suffix,iqiyiedge.net,DomesticMedia
-host-suffix,iqiyipic.com,DomesticMedia
-host-suffix,jiangbing.cn,DomesticMedia
-host-suffix,pps.tv,DomesticMedia
-host-suffix,ppsimg.com,DomesticMedia
-host-suffix,ppstream.cn,DomesticMedia
-host-suffix,ppstream.com,DomesticMedia
-host-suffix,ppstream.com.cn,DomesticMedia
-host-suffix,ppstream.net,DomesticMedia
-host-suffix,ppstream.net.cn,DomesticMedia
-host-suffix,ppsurl.com,DomesticMedia
-host-suffix,qiyi.cn,DomesticMedia
-host-suffix,qiyi.com,DomesticMedia
-host-suffix,qiyipic.com,DomesticMedia
-host-suffix,qy.com,DomesticMedia
-host-suffix,qy.net,DomesticMedia
-host-suffix,suike.cn,DomesticMedia
-host-KEYWORD,qiyi,DomesticMedia
-user-agent,PPStream*,DomesticMedia
-user-agent,QIYI*,DomesticMedia
-user-agent,QYPlayer*,DomesticMedia
-user-agent,iQiyi*,DomesticMedia
-user-agent,DomesticMedia*,DomesticMedia
-ip-cidr,101.224.0.0/13,DomesticMedia
-ip-cidr,103.44.56.0/22,DomesticMedia
-ip-cidr,103.5.34.153/32,DomesticMedia
-ip-cidr,104.109.129.153/32,DomesticMedia
-ip-cidr,110.238.107.47/32,DomesticMedia
-ip-cidr,118.26.120.0/24,DomesticMedia
-ip-cidr,118.26.32.0/23,DomesticMedia
-ip-cidr,119.176.0.0/12,DomesticMedia
-ip-cidr,203.211.4.169/32,DomesticMedia
-ip-cidr,203.211.4.193/32,DomesticMedia
-ip-cidr,203.74.95.131/32,DomesticMedia
-ip-cidr,203.74.95.139/32,DomesticMedia
-ip-cidr,203.74.95.153/32,DomesticMedia
-ip-cidr,210.201.32.11/32,DomesticMedia
-ip-cidr,210.201.32.8/32,DomesticMedia
-ip-cidr,210.71.227.200/32,DomesticMedia
-ip-cidr,210.71.227.202/32,DomesticMedia
-ip-cidr,23.211.15.99/32,DomesticMedia
-ip-cidr,23.40.241.251/32,DomesticMedia
-ip-cidr,23.40.242.10/32,DomesticMedia
-ip-cidr,23.53.32.88/32,DomesticMedia
+host-suffix,71.am,Domestic Media
+host-suffix,71.am.com,Domestic Media
+host-suffix,71edge.com,Domestic Media
+host-suffix,71edge.net,Domestic Media
+host-suffix,aianno.cn,Domestic Media
+host-suffix,aianno.com,Domestic Media
+host-suffix,aiQiyicloud-mgmt.com,Domestic Media
+host-suffix,aiQiyicloud.com,Domestic Media
+host-suffix,aiQiyicloud.net,Domestic Media
+host-suffix,baiying.com,Domestic Media
+host-suffix,gitv.cn,Domestic Media
+host-suffix,gitv.tv,Domestic Media
+host-suffix,ibkstore.com,Domestic Media
+host-suffix,iq.com,Domestic Media
+host-suffix,iqiyi.com,Domestic Media
+host-suffix,iqiyi.demo.uwp,Domestic Media
+host-suffix,iqiyiedge.com,Domestic Media
+host-suffix,iqiyiedge.net,Domestic Media
+host-suffix,iqiyipic.com,Domestic Media
+host-suffix,jiangbing.cn,Domestic Media
+host-suffix,pps.tv,Domestic Media
+host-suffix,ppsimg.com,Domestic Media
+host-suffix,ppstream.cn,Domestic Media
+host-suffix,ppstream.com,Domestic Media
+host-suffix,ppstream.com.cn,Domestic Media
+host-suffix,ppstream.net,Domestic Media
+host-suffix,ppstream.net.cn,Domestic Media
+host-suffix,ppsurl.com,Domestic Media
+host-suffix,qiyi.cn,Domestic Media
+host-suffix,qiyi.com,Domestic Media
+host-suffix,qiyipic.com,Domestic Media
+host-suffix,qy.com,Domestic Media
+host-suffix,qy.net,Domestic Media
+host-suffix,suike.cn,Domestic Media
+host-KEYWORD,qiyi,Domestic Media
+user-agent,PPStream*,Domestic Media
+user-agent,QIYI*,Domestic Media
+user-agent,QYPlayer*,Domestic Media
+user-agent,iQiyi*,Domestic Media
+user-agent,Domestic Media*,Domestic Media
+ip-cidr,101.224.0.0/13,Domestic Media
+ip-cidr,103.44.56.0/22,Domestic Media
+ip-cidr,103.5.34.153/32,Domestic Media
+ip-cidr,104.109.129.153/32,Domestic Media
+ip-cidr,110.238.107.47/32,Domestic Media
+ip-cidr,118.26.120.0/24,Domestic Media
+ip-cidr,118.26.32.0/23,Domestic Media
+ip-cidr,119.176.0.0/12,Domestic Media
+ip-cidr,203.211.4.169/32,Domestic Media
+ip-cidr,203.211.4.193/32,Domestic Media
+ip-cidr,203.74.95.131/32,Domestic Media
+ip-cidr,203.74.95.139/32,Domestic Media
+ip-cidr,203.74.95.153/32,Domestic Media
+ip-cidr,210.201.32.11/32,Domestic Media
+ip-cidr,210.201.32.8/32,Domestic Media
+ip-cidr,210.71.227.200/32,Domestic Media
+ip-cidr,210.71.227.202/32,Domestic Media
+ip-cidr,23.211.15.99/32,Domestic Media
+ip-cidr,23.40.241.251/32,Domestic Media
+ip-cidr,23.40.242.10/32,Domestic Media
+ip-cidr,23.53.32.88/32,Domestic Media
 
 
 # >> Tencent Video
-host,00713915daab0be43def5c338c02c80b.dlied1.cdntips.net,DomesticMedia
-host,17caa75e77d31e1f5a7841e0b3374569.dlied1.cdntips.net,DomesticMedia
-host,apd-pcdnvodstat.teg.tencent-cloud.net,DomesticMedia
-host,dldir1.qq.com,DomesticMedia
-host,iacc.qq.com,DomesticMedia
-host,ins-eeww7kom.ias.tencent-cloud.net,DomesticMedia
-host,ios.video.mpush.qq.com,DomesticMedia
-host,rdelivery.qq.com,DomesticMedia
-host,ts.qq.com,DomesticMedia
-host,v.streaming.qq.com,DomesticMedia
-host,video-public-1258344701.shiply-cdn.qq.com,DomesticMedia
-host,video-search-1258344701.shiply-cdn.qq.com,DomesticMedia
-host,video-vip-1258344701.shiply-cdn.qq.com,DomesticMedia
-host,yoo.gtimg.com,DomesticMedia
-host-suffix,pgdt.gtimg.cn,DomesticMedia
-host-suffix,qqvideo.gtimg.com,DomesticMedia
-host-suffix,v.qq.com,DomesticMedia
-host-suffix,v.smtcdns.com,DomesticMedia
-host-suffix,video.qq.com,DomesticMedia
-user-agent,MOO*,DomesticMedia
-user-agent,TencentMidasConnect*,DomesticMedia
-ip-cidr,58.49.111.117/32,DomesticMedia
-ip-cidr,58.49.111.79/32,DomesticMedia
-ip-cidr,58.49.111.95/32,DomesticMedia
-ip6-cidr,::ffff:113.248.172.245/128,DomesticMedia
-ip6-cidr,::ffff:114.235.96.186/128,DomesticMedia
-ip6-cidr,::ffff:115.236.128.112/128,DomesticMedia
-ip6-cidr,::ffff:115.236.128.120/128,DomesticMedia
-ip6-cidr,::ffff:115.236.128.24/128,DomesticMedia
-ip6-cidr,::ffff:115.236.128.80/128,DomesticMedia
-ip6-cidr,::ffff:117.64.75.196/128,DomesticMedia
-ip6-cidr,::ffff:117.68.200.210/128,DomesticMedia
-ip6-cidr,::ffff:117.87.144.24/128,DomesticMedia
-ip6-cidr,::ffff:121.56.126.255/128,DomesticMedia
-ip6-cidr,::ffff:124.73.198.81/128,DomesticMedia
-ip6-cidr,::ffff:124.73.200.142/128,DomesticMedia
-ip6-cidr,::ffff:175.6.84.30/128,DomesticMedia
-ip6-cidr,::ffff:175.6.84.96/128,DomesticMedia
-ip6-cidr,::ffff:183.161.144.133/128,DomesticMedia
-ip6-cidr,::ffff:183.161.144.230/128,DomesticMedia
-ip6-cidr,::ffff:183.161.149.105/128,DomesticMedia
-ip6-cidr,::ffff:198.18.5.138/128,DomesticMedia
-ip6-cidr,::ffff:198.18.6.81/128,DomesticMedia
-ip6-cidr,::ffff:198.18.6.83/128,DomesticMedia
-ip6-cidr,::ffff:223.240.191.238/128,DomesticMedia
-ip6-cidr,::ffff:27.157.209.46/128,DomesticMedia
-ip6-cidr,::ffff:58.217.232.117/128,DomesticMedia
-ip6-cidr,::ffff:58.217.232.68/128,DomesticMedia
-ip6-cidr,::ffff:58.217.232.79/128,DomesticMedia
-ip6-cidr,::ffff:58.58.0.90/128,DomesticMedia
-ip6-cidr,::ffff:60.171.183.161/128,DomesticMedia
-ip6-cidr,::ffff:60.171.183.186/128,DomesticMedia
-ip6-cidr,::ffff:60.171.183.98/128,DomesticMedia
+host,00713915daab0be43def5c338c02c80b.dlied1.cdntips.net,Domestic Media
+host,17caa75e77d31e1f5a7841e0b3374569.dlied1.cdntips.net,Domestic Media
+host,apd-pcdnvodstat.teg.tencent-cloud.net,Domestic Media
+host,dldir1.qq.com,Domestic Media
+host,iacc.qq.com,Domestic Media
+host,ins-eeww7kom.ias.tencent-cloud.net,Domestic Media
+host,ios.video.mpush.qq.com,Domestic Media
+host,rdelivery.qq.com,Domestic Media
+host,ts.qq.com,Domestic Media
+host,v.streaming.qq.com,Domestic Media
+host,video-public-1258344701.shiply-cdn.qq.com,Domestic Media
+host,video-search-1258344701.shiply-cdn.qq.com,Domestic Media
+host,video-vip-1258344701.shiply-cdn.qq.com,Domestic Media
+host,yoo.gtimg.com,Domestic Media
+host-suffix,pgdt.gtimg.cn,Domestic Media
+host-suffix,qqvideo.gtimg.com,Domestic Media
+host-suffix,v.qq.com,Domestic Media
+host-suffix,v.smtcdns.com,Domestic Media
+host-suffix,video.qq.com,Domestic Media
+user-agent,MOO*,Domestic Media
+user-agent,TencentMidasConnect*,Domestic Media
+ip-cidr,58.49.111.117/32,Domestic Media
+ip-cidr,58.49.111.79/32,Domestic Media
+ip-cidr,58.49.111.95/32,Domestic Media
+ip6-cidr,::ffff:113.248.172.245/128,Domestic Media
+ip6-cidr,::ffff:114.235.96.186/128,Domestic Media
+ip6-cidr,::ffff:115.236.128.112/128,Domestic Media
+ip6-cidr,::ffff:115.236.128.120/128,Domestic Media
+ip6-cidr,::ffff:115.236.128.24/128,Domestic Media
+ip6-cidr,::ffff:115.236.128.80/128,Domestic Media
+ip6-cidr,::ffff:117.64.75.196/128,Domestic Media
+ip6-cidr,::ffff:117.68.200.210/128,Domestic Media
+ip6-cidr,::ffff:117.87.144.24/128,Domestic Media
+ip6-cidr,::ffff:121.56.126.255/128,Domestic Media
+ip6-cidr,::ffff:124.73.198.81/128,Domestic Media
+ip6-cidr,::ffff:124.73.200.142/128,Domestic Media
+ip6-cidr,::ffff:175.6.84.30/128,Domestic Media
+ip6-cidr,::ffff:175.6.84.96/128,Domestic Media
+ip6-cidr,::ffff:183.161.144.133/128,Domestic Media
+ip6-cidr,::ffff:183.161.144.230/128,Domestic Media
+ip6-cidr,::ffff:183.161.149.105/128,Domestic Media
+ip6-cidr,::ffff:198.18.5.138/128,Domestic Media
+ip6-cidr,::ffff:198.18.6.81/128,Domestic Media
+ip6-cidr,::ffff:198.18.6.83/128,Domestic Media
+ip6-cidr,::ffff:223.240.191.238/128,Domestic Media
+ip6-cidr,::ffff:27.157.209.46/128,Domestic Media
+ip6-cidr,::ffff:58.217.232.117/128,Domestic Media
+ip6-cidr,::ffff:58.217.232.68/128,Domestic Media
+ip6-cidr,::ffff:58.217.232.79/128,Domestic Media
+ip6-cidr,::ffff:58.58.0.90/128,Domestic Media
+ip6-cidr,::ffff:60.171.183.161/128,Domestic Media
+ip6-cidr,::ffff:60.171.183.186/128,Domestic Media
+ip6-cidr,::ffff:60.171.183.98/128,Domestic Media
 
 
 # >> Youku
-host-suffix,0co3geye.cn,DomesticMedia
-host-suffix,2isbbess.cn,DomesticMedia
-host-suffix,33lwhaoinc.cn,DomesticMedia
-host-suffix,52mtkvideo.cn,DomesticMedia
-host-suffix,9xsecndns.cn,DomesticMedia
-host-suffix,b82yxres.cn,DomesticMedia
-host-suffix,cibntv.net,DomesticMedia
-host-suffix,e8h2ty.tdum.alibaba.com,DomesticMedia
-host-suffix,gamenow.club,DomesticMedia
-host-suffix,kumiao.com,DomesticMedia
-host-suffix,kumiao.tv,DomesticMedia
-host-suffix,kuxiaomiao.cn,DomesticMedia
-host-suffix,kuxiaomiao.com,DomesticMedia
-host-suffix,kuxiaomiao.com.cn,DomesticMedia
-host-suffix,kuxiaomiao.net,DomesticMedia
-host-suffix,mmstat.com,DomesticMedia
-host-suffix,ns6mitkxo.cn,DomesticMedia
-host-suffix,sk2cdsnw.cn,DomesticMedia
-host-suffix,sogoodtech1.cn,DomesticMedia
-host-suffix,soku.com,DomesticMedia
-host-suffix,tudou.com,DomesticMedia
-host-suffix,ukoo.com.cn,DomesticMedia
-host-suffix,wenyupages.com,DomesticMedia
-host-suffix,wingsmobiletek.cn,DomesticMedia
-host-suffix,wwc.alicdn.com,DomesticMedia
-host-suffix,ykimg.com,DomesticMedia
-host-suffix,yodou.com,DomesticMedia
-host-suffix,yoku.net.cn,DomesticMedia
-host-suffix,yoqoo.com,DomesticMedia
-host-suffix,yoqoo.net,DomesticMedia
-host-suffix,yoqoo.net.cn,DomesticMedia
-host-suffix,yoqoo.tv,DomesticMedia
-host-suffix,youku.com,DomesticMedia
-host-suffix,youku.com.cn,DomesticMedia
-host-suffix,youku.org,DomesticMedia
-host-suffix,youqoo.net,DomesticMedia
-user-agent,%E4%BC%98%E9%85%B7*,DomesticMedia
-user-agent,youku*,DomesticMedia
-ip-cidr,106.11.0.0/16,DomesticMedia
+host-suffix,0co3geye.cn,Domestic Media
+host-suffix,2isbbess.cn,Domestic Media
+host-suffix,33lwhaoinc.cn,Domestic Media
+host-suffix,52mtkvideo.cn,Domestic Media
+host-suffix,9xsecndns.cn,Domestic Media
+host-suffix,b82yxres.cn,Domestic Media
+host-suffix,cibntv.net,Domestic Media
+host-suffix,e8h2ty.tdum.alibaba.com,Domestic Media
+host-suffix,gamenow.club,Domestic Media
+host-suffix,kumiao.com,Domestic Media
+host-suffix,kumiao.tv,Domestic Media
+host-suffix,kuxiaomiao.cn,Domestic Media
+host-suffix,kuxiaomiao.com,Domestic Media
+host-suffix,kuxiaomiao.com.cn,Domestic Media
+host-suffix,kuxiaomiao.net,Domestic Media
+host-suffix,mmstat.com,Domestic Media
+host-suffix,ns6mitkxo.cn,Domestic Media
+host-suffix,sk2cdsnw.cn,Domestic Media
+host-suffix,sogoodtech1.cn,Domestic Media
+host-suffix,soku.com,Domestic Media
+host-suffix,tudou.com,Domestic Media
+host-suffix,ukoo.com.cn,Domestic Media
+host-suffix,wenyupages.com,Domestic Media
+host-suffix,wingsmobiletek.cn,Domestic Media
+host-suffix,wwc.alicdn.com,Domestic Media
+host-suffix,ykimg.com,Domestic Media
+host-suffix,yodou.com,Domestic Media
+host-suffix,yoku.net.cn,Domestic Media
+host-suffix,yoqoo.com,Domestic Media
+host-suffix,yoqoo.net,Domestic Media
+host-suffix,yoqoo.net.cn,Domestic Media
+host-suffix,yoqoo.tv,Domestic Media
+host-suffix,youku.com,Domestic Media
+host-suffix,youku.com.cn,Domestic Media
+host-suffix,youku.org,Domestic Media
+host-suffix,youqoo.net,Domestic Media
+user-agent,%E4%BC%98%E9%85%B7*,Domestic Media
+user-agent,youku*,Domestic Media
+ip-cidr,106.11.0.0/16,Domestic Media
 
 # > 芒果TV
-user-agent,MGTV*,DomesticMedia
-host-suffix,hifuntv.com,DomesticMedia
-host-suffix,hitv.com,DomesticMedia
-host-suffix,hunaniptv.com,DomesticMedia
-host-suffix,MgTV.com,DomesticMedia
-host-suffix,imgo.tv,DomesticMedia
-host-suffix,mgtv.com,DomesticMedia
-host-suffix,tazai.com,DomesticMedia
+user-agent,MGTV*,Domestic Media
+host-suffix,hifuntv.com,Domestic Media
+host-suffix,hitv.com,Domestic Media
+host-suffix,hunaniptv.com,Domestic Media
+host-suffix,MgTV.com,Domestic Media
+host-suffix,imgo.tv,Domestic Media
+host-suffix,mgtv.com,Domestic Media
+host-suffix,tazai.com,Domestic Media
